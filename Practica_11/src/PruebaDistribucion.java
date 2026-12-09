@@ -194,6 +194,18 @@ public class PruebaDistribucion {
         // Crea un CentroDistribucion con tu primer apellido y al menos 2 rutas propias,
         // imprime su resumen, el total de un dia y las rutas ordenadas por carga.
         // ---------------------------------------------------------------------
+
+        CentroDistribucion centroPrueba = new CentroDistribucion(
+            "Guajardo",
+            new String[]{"Ruta-0", "Ruta-1", "Ruta-2"},
+            new String[]{"Cuernavaca", "Pachuca", "Querétaro"},
+            new double[][]{
+                {20.0, 25.00, 15.7},
+                {17.0, 35.0, 21.0},
+                {12.0, 0.0, 38.9}
+            }
+        );
+        System.out.println(centroPrueba.rutasToString(centroPrueba.getRutas()) + " Total: " + centroPrueba.sumaRutasDia(Dia.LUNES) + "\n" + " Rutas Ordenadas: "+ "\n" +centroPrueba.rutasToString(centroPrueba.ordenarRutas()));
     }
 
     /**
