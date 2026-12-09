@@ -147,7 +147,7 @@ public class PruebaDistribucion {
         // [2.4a] Cantidad de rutas == 3; obtener la RutaReparto del indice 1 tiene destino "Guadalajara"
         
         verificar("[2.4a] Cantidad == 3 y destino[1] == Guadalajara",
-                  centro.cantidadRutas  () == 3 && "Guadalajara".equals(centro.getRutas()[1].getDestino()),"");
+                  centro.cantidadRutas() == 3 && "Guadalajara".equals(centro.getRutas()[1].getDestino()),"");
 
 
         // [2.4b] Obtener la RutaReparto con indice fuera de rango (10 o -1) devuelve null.
@@ -162,7 +162,9 @@ public class PruebaDistribucion {
         centro.buscarRuta("Ruta-1") == 1 && centro.buscarRuta("Ruta-9") == -1,
         "");
         // [2.6a] Total del centro para Dia.MARTES == 39.0 y Dia.MIERCOLES == 47.5.
+        verificar("[2.6a] Total del centro para Dia.MARTES == 39.0 y Dia.MIERCOLES == 47.5.", centro.sumaRutasDia(Dia.MARTES)==39.0 && centro.sumaRutasDia(Dia.MIERCOLES)==47.5 ,"Obtenidos: "+centro.sumaRutasDia(Dia.MARTES) + "y" +  centro.sumaRutasDia(Dia.MIERCOLES));
         // [2.6b] La ruta con mayor carga semanal es el objeto cuya clave es "Ruta-1".
+        verificar("[2.6b] La ruta con mayor carga semanal es el objeto cuya clave es Ruta-1", "Ruta-1".equals(centro.mayorCarga().getClave()), "Obtenido: "+ centro.mayorCarga().getClave());
 
         // ---------------------------------------------------------------------
         // PARTE 4 (RETO): COPIA Y ORDENAMIENTO POR CARGA SEMANAL
@@ -171,7 +173,15 @@ public class PruebaDistribucion {
 
         // POR HACER:
         // [4.1a] El arreglo devuelto tiene tamano 3 y queda ordenado: Ruta-1, Ruta-0, Ruta-2.
+        verificar("[4.1a] El arreglo devuelto tiene tamano 3", centro.ordenarRutas().length==3,"");
+        System.out.println("Rutas Ordenada: " + "\n");
+        System.out.println(centro.rutasToString(centro.ordenarRutas()));
         // [4.1b] El arreglo interno del centro conserva su orden original: Ruta-0, Ruta-1, Ruta-2.
+        System.out.println("Rutas Originales: " + "\n");
+
+        System.out.println(centro.rutasToString(centro.getRutas()));
+
+
         // Nota:  Aunque aqui se prueba con 3 rutas, tu metodo debe funcionar para cualquier
         //        cantidad de elementos (evita casos fijos con if/else); prueba otros tamanos.
 
